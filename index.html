@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickMart Demo Store | E-Commerce & AI Order Tracking</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .d-none {
+      display: none !important;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    #login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1b365d 0%, #0f172a 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .login-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .demo-creds-box {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ================= NAVBAR ================= */
+    header.navbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-link-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-link-btn.active, .nav-link-btn:hover {
+      background: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #user-welcome-label {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    #btn-header-cart {
+      background: var(--accent);
+      color: #fff;
+      position: relative;
+      padding: 8px 14px;
+    }
+
+    #badge-cart-count {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    #btn-logout {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 12px;
+    }
+
+    #btn-logout:hover {
+      background: var(--danger);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card-bg);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-controls select {
+      min-width: 180px;
+    }
+
+    /* Product Grid */
+    #product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-icon-box {
+      height: 110px;
+      background: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 14px;
+    }
+
+    .product-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .category-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      background: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-stock {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .stock-in {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .stock-low {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    #catalog-empty-state {
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* ================= CART DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 200;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    #cart-drawer {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-header {
+      padding: 18px 22px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-qty-value {
+      width: 34px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px;
+      font-size: 13px;
+    }
+
+    .btn-remove-item {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .promo-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    #promo-feedback-label {
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+
+    .drawer-footer {
+      padding: 18px 22px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .summary-total {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    /* ================= CHECKOUT & MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      padding: 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .invalid-feedback-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .order-success-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .order-id-pill {
+      display: inline-block;
+      background: #eff6ff;
+      border: 2px dashed var(--primary);
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 8px;
+      margin: 14px 0;
+      letter-spacing: 1px;
+    }
+
+    /* ================= ORDER HISTORY TABLE ================= */
+    .history-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ================= FLOATING AI CHATBOT ================= */
+    #btn-chatbot-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(27, 54, 93, 0.35);
+      cursor: pointer;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #btn-chatbot-launcher:hover {
+      background: var(--accent);
+    }
+
+    #chatbot-window {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      width: 360px;
+      max-width: calc(100vw - 48px);
+      height: 470px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #chatbot-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #chatbot-messages-body {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .chat-msg.bot {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    #chatbot-typing-indicator {
+      padding: 6px 14px;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .chat-chips {
+      padding: 8px 12px;
+      background: #fff;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .chat-suggestion-chip {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chat-suggestion-chip:hover {
+      background: #dbeafe;
+    }
+
+    .chat-input-area {
+      padding: 10px 12px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= MODULE 1: LOGIN SCREEN ================= -->
+  <section id="login-container">
+    <div class="login-card">
+      <div class="brand-logo">
+        <span>🛒 QuickMart</span>
+        <span class="brand-badge">Demo Store</span>
+      </div>
+      <p class="login-subtitle">Sign in to access the E-Commerce Storefront & AI Order Tracking</p>
+
+      <div id="login-error-alert" class="alert-danger d-none" role="alert">
+        Invalid username or password. Please try again.
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" class="form-control" placeholder="Enter username or email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter password" />
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <div class="demo-creds-box">
+        <strong>Test Automation Credentials:</strong><br />
+        Standard User: <code>user@test.com</code> / <code>Test@123</code><br />
+        Admin User: <code>admin</code> / <code>admin123</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN DASHBOARD VIEW ================= -->
+  <div id="dashboard-view" class="d-none">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="nav-brand" id="nav-brand-home">🛒 QuickMart</div>
+        <nav class="nav-links">
+          <button type="button" id="nav-catalog" class="nav-link-btn active">Products Catalog</button>
+          <button type="button" id="nav-order-history" class="nav-link-btn">My Orders</button>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <span id="user-welcome-label">Welcome, User</span>
+        <button type="button" id="btn-header-cart" class="btn">
+          🛍️ Cart <span id="badge-cart-count">0</span>
+        </button>
+        <button type="button" id="btn-logout" class="btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="main-wrapper">
+      <!-- MODULE 2: CATALOG SECTION -->
+      <section id="catalog-section">
+        <div class="filter-bar">
+          <input type="text" id="input-catalog-search" class="form-control" placeholder="Search products by name (e.g., Headphones, Yoga Mat)..." />
+          <div class="filter-controls">
+            <select id="select-category" class="form-control">
+              <option value="All">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Fitness">Fitness</option>
+            </select>
+            <select id="select-sort" class="form-control">
+              <option value="default">Sort By: Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="product-grid"></div>
+
+        <div id="catalog-empty-state" class="d-none">
+          No products found matching your criteria.
+        </div>
+      </section>
+
+      <!-- MODULE 6: ORDER HISTORY SECTION -->
+      <section id="order-history-section" class="d-none">
+        <div class="history-card">
+          <h2>📦 Order History</h2>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
+            All orders placed during this session are persisted in localStorage and can be tracked via the AI Support Chatbot.
+          </p>
+          <table id="orders-history-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date & Time</th>
+                <th>Items</th>
+                <th>Grand Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MODULE 3: SHOPPING CART DRAWER ================= -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop d-none">
+    <aside id="cart-drawer">
+      <div class="drawer-header">
+        <h3>🛍️ Shopping Cart</h3>
+        <button type="button" id="btn-close-cart" class="btn" style="background: transparent; color: #fff; font-size: 18px;">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cart-items-container"></div>
+
+        <div class="promo-box">
+          <label for="input-promo-code" style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">
+            Have a Promo Code? (Try <code>SAVE10</code>)
+          </label>
+          <div class="promo-input-row">
+            <input type="text" id="input-promo-code" class="form-control" placeholder="Enter promo code" />
+            <button type="button" id="btn-apply-promo" class="btn btn-outline">Apply</button>
+          </div>
+          <div id="promo-feedback-label"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="summary-line">
+          <span>Subtotal:</span>
+          <span id="label-cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Discount:</span>
+          <span id="label-cart-discount">-$0.00</span>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Total Payable:</span>
+          <span id="label-cart-total">$0.00</span>
+        </div>
+        <button type="button" id="btn-proceed-checkout" class="btn btn-accent" style="width: 100%; margin-top: 12px;" disabled>
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= MODULE 4: CHECKOUT MODAL ================= -->
+  <div id="checkout-container" class="modal-backdrop d-none">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🚚 Shipping & Checkout</h3>
+        <button type="button" id="btn-close-checkout" class="btn btn-outline" style="padding: 4px 10px;">✕</button>
+      </div>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="checkout-name">Full Name *</label>
+            <input type="text" id="checkout-name" class="form-control" placeholder="John Doe" />
+            <span class="invalid-feedback-msg d-none" id="err-checkout-name">Full name is required</span>
+          </div>
+          <div class="form-group">
+            <label for="checkout-phone">Phone Number *</label>
+            <input type="text" id="checkout-phone" class="form-control" placeholder="9876543210" />
+            <span class="invalid-feedback-msg d-none" id="err-checkout-phone">Phone number is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-address">Shipping Address *</label>
+          <textarea id="checkout-address" class="form-control" rows="2" placeholder="Street, Apartment, Landmark"></textarea>
+          <span class="invalid-feedback-msg d-none" id="err-checkout-address">Shipping address is required</span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="checkout-city">City *</label>
+            <input type="text" id="checkout-city" class="form-control" placeholder="Hyderabad" />
+            <span class="invalid-feedback-msg d-none" id="err-checkout-city">City is required</span>
+          </div>
+          <div class="form-group">
+            <label for="checkout-pincode">Pincode *</label>
+            <input type="text" id="checkout-pincode" class="form-control" placeholder="500001" />
+            <span class="invalid-feedback-msg d-none" id="err-checkout-pincode">Pincode is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Speed</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="delivery_speed" id="radio-shipping-standard" value="0" checked />
+              Standard Delivery (Free)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="delivery_speed" id="radio-shipping-express" value="5" />
+              Express Delivery (+$5.00)
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="select-payment-method">Payment Method</label>
+          <select id="select-payment-method" class="form-control">
+            <option value="Credit/Debit Card">Credit/Debit Card</option>
+            <option value="UPI / Digital Wallet">UPI / Digital Wallet</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-place-order" class="btn btn-primary" style="margin-top: 8px;">
+          Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ORDER CONFIRMATION MODAL ================= -->
+  <div id="order-confirmation-modal" class="modal-backdrop d-none">
+    <div class="modal-card order-success-box">
+      <div style="font-size: 48px;">✅</div>
+      <h2 style="color: var(--success); margin-top: 8px;">Order Placed Successfully!</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+        Your order has been confirmed and packed. Use the Order ID below to track live status in the AI Support Chat:
+      </p>
+      <div class="order-id-pill" id="label-confirmed-order-id">ORD-2026-0000</div>
+      <p id="label-confirmed-summary" style="font-size: 13px; color: var(--text-main); margin-bottom: 18px;"></p>
+      <button type="button" id="btn-close-confirmation" class="btn btn-primary">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ================= MODULE 5: AI SUPPORT CHATBOT ================= -->
+  <button type="button" id="btn-chatbot-launcher" class="d-none">
+    💬 AI Support & Order Tracking
+  </button>
+
+  <div id="chatbot-window" class="d-none">
+    <div id="chatbot-header">
+      <div>
+        <strong style="font-size: 14px;">🤖 QuickMart AI Assistant</strong>
+        <div style="font-size: 11px; color: #cbd5e1;">Online • Instant Order Tracking</div>
+      </div>
+      <button type="button" id="btn-close-chat" style="background: transparent; border: none; color: #fff; font-size: 18px; cursor: pointer;">✕</button>
+    </div>
+
+    <div id="chatbot-messages-body"></div>
+
+    <div id="chatbot-typing-indicator" class="d-none">Assistant is typing...</div>
+
+    <div class="chat-chips">
+      <button type="button" id="chip-track-order" class="chat-suggestion-chip" data-query="Track My Order">Track My Order</button>
+      <button type="button" id="chip-delivery-time" class="chat-suggestion-chip" data-query="Delivery Time">Delivery Time</button>
+      <button type="button" id="chip-return-policy" class="chat-suggestion-chip" data-query="Return Policy">Return Policy</button>
+    </div>
+
+    <div class="chat-input-area">
+      <input type="text" id="input-chat-message" class="form-control" placeholder="Enter Order ID (e.g., ORD-2026-7392)..." />
+      <button type="button" id="btn-send-chat" class="btn btn-accent">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= PRODUCT DATASET =================
+    const PRODUCTS = [
+      { id: "PROD-101", title: "Wireless Noise-Canceling Headphones", category: "Electronics", price: 199.99, stock: "In Stock", icon: "🎧", desc: "Active noise cancellation with 30-hour battery life." },
+      { id: "PROD-102", title: "4K Ultra HD Smart Watch", category: "Electronics", price: 129.50, stock: "In Stock", icon: "⌚", desc: "AMOLED fitness tracker with heart rate & GPS." },
+      { id: "PROD-103", title: "Mechanical Gaming Keyboard", category: "Electronics", price: 89.00, stock: "In Stock", icon: "⌨️", desc: "RGB backlit tactile mechanical switches." },
+      { id: "PROD-104", title: "Classic Denim Jacket", category: "Fashion", price: 64.99, stock: "In Stock", icon: "🧥", desc: "100% cotton vintage wash all-season jacket." },
+      { id: "PROD-105", title: "Breathable Running Sneakers", category: "Fashion", price: 79.95, stock: "Low Stock", icon: "👟", desc: "Lightweight cushioned mesh sole for daily runs." },
+      { id: "PROD-106", title: "Adjustable Cast Iron Dumbbell Set", category: "Fitness", price: 149.00, stock: "In Stock", icon: "🏋️", desc: "Heavy-duty 20kg adjustable home gym dumbbell pair." },
+      { id: "PROD-107", title: "Non-Slip High-Density Yoga Mat", category: "Fitness", price: 29.99, stock: "In Stock", icon: "🧘", desc: "6mm eco-friendly cushioning with carrying strap." },
+      { id: "PROD-108", title: "Stainless Steel Insulated Bottle", category: "Fitness", price: 24.50, stock: "In Stock", icon: "🍶", desc: "Double-wall vacuum insulated 1L sports flask." }
+    ];
+
+    const VALID_USERS = {
+      "user@test.com": "Test@123",
+      "admin": "admin123"
+    };
+
+    let activeCart = JSON.parse(localStorage.getItem("active_cart") || "[]");
+    let promoApplied = false;
+    let chatInitialized = false;
+
+    // ================= DOM REFERENCES =================
+    const loginContainer = document.getElementById("login-container");
+    const dashboardView = document.getElementById("dashboard-view");
+    const loginForm = document.getElementById("login-form");
+    const loginErrorAlert = document.getElementById("login-error-alert");
+    const userWelcomeLabel = document.getElementById("user-welcome-label");
+    const chatLauncher = document.getElementById("btn-chatbot-launcher");
+
+    // ================= INITIALIZATION =================
+    function initApp() {
+      const sessionUser = JSON.parse(localStorage.getItem("session_user") || "null");
+      if (sessionUser && sessionUser.username) {
+        showDashboard(sessionUser.username);
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      loginContainer.classList.remove("d-none");
+      dashboardView.classList.add("d-none");
+      chatLauncher.classList.add("d-none");
+      document.getElementById("chatbot-window").classList.add("d-none");
+    }
+
+    function showDashboard(username) {
+      loginContainer.classList.add("d-none");
+      dashboardView.classList.remove("d-none");
+      chatLauncher.classList.remove("d-none");
+      userWelcomeLabel.textContent = `Welcome, ${username}`;
+      renderProducts();
+      updateCartUI();
+      renderOrderHistory();
+    }
+
+    // ================= MODULE 1: AUTHENTICATION =================
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userVal = document.getElementById("login-username").value.trim();
+      const passVal = document.getElementById("login-password").value.trim();
+
+      if (VALID_USERS[userVal] && VALID_USERS[userVal] === passVal) {
+        loginErrorAlert.classList.add("d-none");
+        localStorage.setItem("session_user", JSON.stringify({
+          username: userVal,
+          authStatus: "AUTHENTICATED",
+          timestamp: new Date().toISOString()
+        }));
+        showDashboard(userVal);
+      } else {
+        loginErrorAlert.classList.remove("d-none");
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => {
+      localStorage.removeItem("session_user");
+      document.getElementById("login-username").value = "";
+      document.getElementById("login-password").value = "";
+      loginErrorAlert.classList.add("d-none");
+      showLogin();
+    });
+
+    // ================= NAVIGATION TABS =================
+    const navCatalog = document.getElementById("nav-catalog");
+    const navOrderHistory = document.getElementById("nav-order-history");
+    const catalogSection = document.getElementById("catalog-section");
+    const orderHistorySection = document.getElementById("order-history-section");
+
+    navCatalog.addEventListener("click", () => {
+      navCatalog.classList.add("active");
+      navOrderHistory.classList.remove("active");
+      catalogSection.classList.remove("d-none");
+      orderHistorySection.classList.add("d-none");
+    });
+
+    navOrderHistory.addEventListener("click", () => {
+      navOrderHistory.classList.add("active");
+      navCatalog.classList.remove("active");
+      orderHistorySection.classList.remove("d-none");
+      catalogSection.classList.add("d-none");
+      renderOrderHistory();
+    });
+
+    // ================= MODULE 2: CATALOG & FILTERS =================
+    const searchInput = document.getElementById("input-catalog-search");
+    const categorySelect = document.getElementById("select-category");
+    const sortSelect = document.getElementById("select-sort");
+    const productGrid = document.getElementById("product-grid");
+    const emptyState = document.getElementById("catalog-empty-state");
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+      const sortBy = sortSelect.value;
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesQuery = p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        const matchesCat = category === "All" || p.category === category;
+        return matchesQuery && matchesCat;
+      });
+
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      productGrid.innerHTML = "";
+      if (filtered.length === 0) {
+        emptyState.classList.remove("d-none");
+        return;
+      }
+      emptyState.classList.add("d-none");
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.setAttribute("data-product-id", p.id);
+        card.setAttribute("data-category", p.category);
+        card.setAttribute("data-price", p.price.toFixed(2));
+
+        const stockClass = p.stock === "Low Stock" ? "stock-low" : "stock-in";
+        card.innerHTML = `
+          <div>
+            <div class="product-icon-box">${p.icon}</div>
+            <div class="product-meta-top">
+              <span class="category-tag">${p.category}</span>
+              <span class="badge-stock ${stockClass}">${p.stock}</span>
+            </div>
+            <div class="product-title">${p.title}</div>
+            <div class="product-desc">${p.desc}</div>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$${p.price.toFixed(2)}</span>
+            <button type="button" class="btn btn-primary btn-add-to-cart" style="width: auto;" data-id="${p.id}">
+              + Add to Cart
+            </button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-add-to-cart").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.getAttribute("data-id")));
+      });
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    categorySelect.addEventListener("change", renderProducts);
+    sortSelect.addEventListener("change", renderProducts);
+
+    // ================= MODULE 3: SHOPPING CART =================
+    function saveCart() {
+      localStorage.setItem("active_cart", JSON.stringify(activeCart));
+      updateCartUI();
+    }
+
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = activeCart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        activeCart.push({ id: prod.id, title: prod.title, price: prod.price, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function updateCartUI() {
+      const totalItems = activeCart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("badge-cart-count").textContent = totalItems;
+
+      const container = document.getElementById("cart-items-container");
+      container.innerHTML = "";
+
+      if (activeCart.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 30px 0;">Your cart is empty.</p>`;
+        promoApplied = false;
+        document.getElementById("promo-feedback-label").textContent = "";
+      } else {
+        activeCart.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "cart-item-row";
+          row.setAttribute("data-cart-item-id", item.id);
+          row.innerHTML = `
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.title}</div>
+              <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn btn-qty-minus" data-id="${item.id}">-</button>
+              <input type="text" class="input-qty-value" value="${item.qty}" readonly />
+              <button type="button" class="qty-btn btn-qty-plus" data-id="${item.id}">+</button>
+              <button type="button" class="btn-remove-item" data-id="${item.id}">Remove</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+
+        container.querySelectorAll(".btn-qty-plus").forEach(b => {
+          b.addEventListener("click", () => {
+            const it = activeCart.find(x => x.id === b.dataset.id);
+            if (it) { it.qty += 1; saveCart(); }
+          });
+        });
+
+        container.querySelectorAll(".btn-qty-minus").forEach(b => {
+          b.addEventListener("click", () => {
+            const idx = activeCart.findIndex(x => x.id === b.dataset.id);
+            if (idx > -1) {
+              if (activeCart[idx].qty > 1) {
+                activeCart[idx].qty -= 1;
+              } else {
+                activeCart.splice(idx, 1);
+              }
+              saveCart();
+            }
+          });
+        });
+
+        container.querySelectorAll(".btn-remove-item").forEach(b => {
+          b.addEventListener("click", () => {
+            activeCart = activeCart.filter(x => x.id !== b.dataset.id);
+            saveCart();
+          });
+        });
+      }
+
+      const subtotal = activeCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = promoApplied ? subtotal * 0.10 : 0;
+      const total = subtotal - discount;
+
+      document.getElementById("label-cart-subtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("label-cart-discount").textContent = `-$${discount.toFixed(2)}`;
+      document.getElementById("label-cart-total").textContent = `$${total.toFixed(2)}`;
+
+      const checkoutBtn = document.getElementById("btn-proceed-checkout");
+      checkoutBtn.disabled = activeCart.length === 0;
+    }
+
+    document.getElementById("btn-apply-promo").addEventListener("click", () => {
+      const code = document.getElementById("input-promo-code").value.trim().toUpperCase();
+      const feedback = document.getElementById("promo-feedback-label");
+      if (code === "SAVE10" && activeCart.length > 0) {
+        promoApplied = true;
+        feedback.textContent = "Promo code SAVE10 applied successfully! (10% off)";
+        feedback.className = "text-success";
+      } else {
+        promoApplied = false;
+        feedback.textContent = "Invalid or expired promo code.";
+        feedback.className = "text-danger";
+      }
+      updateCartUI();
+    });
+
+    const cartBackdrop = document.getElementById("cart-drawer-backdrop");
+    document.getElementById("btn-header-cart").addEventListener("click", () => {
+      updateCartUI();
+      cartBackdrop.classList.remove("d-none");
+    });
+    document.getElementById("btn-close-cart").addEventListener("click", () => {
+      cartBackdrop.classList.add("d-none");
+    });
+
+    // ================= MODULE 4: CHECKOUT & ORDER PLACEMENT =================
+    const checkoutContainer = document.getElementById("checkout-container");
+    const checkoutForm = document.getElementById("checkout-form");
+    const confirmationModal = document.getElementById("order-confirmation-modal");
+
+    document.getElementById("btn-proceed-checkout").addEventListener("click", () => {
+      if (activeCart.length === 0) return;
+      cartBackdrop.classList.add("d-none");
+      checkoutContainer.classList.remove("d-none");
+    });
+
+    document.getElementById("btn-close-checkout").addEventListener("click", () => {
+      checkoutContainer.classList.add("d-none");
+    });
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fields = [
+        { id: "checkout-name", err: "err-checkout-name" },
+        { id: "checkout-phone", err: "err-checkout-phone" },
+        { id: "checkout-address", err: "err-checkout-address" },
+        { id: "checkout-city", err: "err-checkout-city" },
+        { id: "checkout-pincode", err: "err-checkout-pincode" }
+      ];
+
+      let isValid = true;
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const errEl = document.getElementById(f.err);
+        if (!el.value.trim()) {
+          errEl.classList.remove("d-none");
+          isValid = false;
+        } else {
+          errEl.classList.add("d-none");
+        }
+      });
+
+      if (!isValid) return;
+
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const orderId = `ORD-2026-${randomDigits}`;
+
+      const subtotal = activeCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = promoApplied ? subtotal * 0.10 : 0;
+      const shippingCost = parseFloat(document.querySelector('input[name="delivery_speed"]:checked').value || "0");
+      const finalTotal = subtotal - discount + shippingCost;
+      const paymentMethod = document.getElementById("select-payment-method").value;
+      const itemNames = activeCart.map(i => `${i.title} (x${i.qty})`).join(", ");
+
+      const newOrder = {
+        orderId: orderId,
+        items: [...activeCart],
+        itemSummary: itemNames,
+        totalAmount: `$${finalTotal.toFixed(2)}`,
+        status: "Confirmed & Packed",
+        estimatedDelivery: shippingCost > 0 ? "Within 24 Hours (Express)" : "Within 2 Business Days",
+        paymentMethod: paymentMethod,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const history = JSON.parse(localStorage.getItem("order_history") || "[]");
+      history.unshift(newOrder);
+      localStorage.setItem("order_history", JSON.stringify(history));
+
+      activeCart = [];
+      promoApplied = false;
+      document.getElementById("input-promo-code").value = "";
+      saveCart();
+
+      checkoutContainer.classList.add("d-none");
+      checkoutForm.reset();
+
+      document.getElementById("label-confirmed-order-id").textContent = orderId;
+      document.getElementById("label-confirmed-summary").textContent =
+        `Items: ${itemNames} | Total Paid: ${newOrder.totalAmount} (${paymentMethod})`;
+      confirmationModal.classList.remove("d-none");
+      renderOrderHistory();
+    });
+
+    document.getElementById("btn-close-confirmation").addEventListener("click", () => {
+      confirmationModal.classList.add("d-none");
+    });
+
+    // ================= MODULE 6: ORDER HISTORY =================
+    function renderOrderHistory() {
+      const tbody = document.getElementById("orders-history-tbody");
+      const history = JSON.parse(localStorage.getItem("order_history") || "[]");
+      tbody.innerHTML = "";
+
+      if (history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--text-muted); padding: 24px;">No orders placed yet. Place an order to test live tracking!</td></tr>`;
+        return;
+      }
+
+      history.forEach(ord => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${ord.orderId}</strong></td>
+          <td>${ord.timestamp}</td>
+          <td>${ord.itemSummary}</td>
+          <td><strong>${ord.totalAmount}</strong></td>
+          <td><span class="badge-stock stock-in">${ord.status}</span></td>
+          <td>
+            <button type="button" class="btn btn-outline btn-track-in-chat" style="padding: 5px 10px; font-size: 12px;" data-order-id="${ord.orderId}">
+              Track in Chat
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll(".btn-track-in-chat").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openChatWindow();
+          processUserChatMessage(`Track order ${btn.dataset.orderId}`);
+        });
+      });
+    }
+
+    // ================= MODULE 5: AI SUPPORT CHATBOT =================
+    const chatWindow = document.getElementById("chatbot-window");
+    const chatBody = document.getElementById("chatbot-messages-body");
+    const typingIndicator = document.getElementById("chatbot-typing-indicator");
+    const chatInput = document.getElementById("input-chat-message");
+
+    function appendChatBubble(text, sender) {
+      const div = document.createElement("div");
+      div.className = `chat-msg ${sender}`;
+      div.textContent = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function openChatWindow() {
+      chatWindow.classList.remove("d-none");
+      if (!chatInitialized) {
+        appendChatBubble("Hello! I am your QuickMart AI Assistant. How can I help you today? Enter your Order ID (e.g., ORD-2026-7392) to track your shipment.", "bot");
+        chatInitialized = true;
+      }
+    }
+
+    chatLauncher.addEventListener("click", () => {
+      if (chatWindow.classList.contains("d-none")) {
+        openChatWindow();
+      } else {
+        chatWindow.classList.add("d-none");
+      }
+    });
+
+    document.getElementById("btn-close-chat").addEventListener("click", () => {
+      chatWindow.classList.add("d-none");
+    });
+
+    function generateBotResponse(userText) {
+      const orderMatch = userText.match(/ORD-2026-\d{4}/i);
+      const history = JSON.parse(localStorage.getItem("order_history") || "[]");
+
+      if (orderMatch) {
+        const queriedId = orderMatch[0].toUpperCase();
+        const foundOrder = history.find(o => o.orderId.toUpperCase() === queriedId);
+        if (foundOrder) {
+          return `Order ${foundOrder.orderId} is ${foundOrder.status}. Items: ${foundOrder.itemSummary}. Estimated Delivery: ${foundOrder.estimatedDelivery}.`;
+        } else {
+          return `Sorry, Order ID ${queriedId} was not found in our records. Please check your ID and try again.`;
+        }
+      }
+
+      const lower = userText.toLowerCase();
+      if (lower.includes("track")) {
+        if (history.length > 0) {
+          const latest = history[0];
+          return `Please provide an Order ID (like ${latest.orderId}). Your latest order ${latest.orderId} is currently ${latest.status}!`;
+        }
+        return "Please enter your Order ID in the format ORD-2026-XXXX so I can look up your live shipment status.";
+      }
+      if (lower.includes("delivery")) {
+        return "Standard Delivery takes 2 Business Days (Free), and Express Delivery arrives within 24 Hours ($5.00).";
+      }
+      if (lower.includes("return") || lower.includes("refund")) {
+        return "QuickMart offers a hassle-free 7-day return & instant refund policy on all unused items.";
+      }
+      return "I can help you track orders, check delivery timelines, or explain our return policy. Please enter your Order ID (ORD-2026-XXXX).";
+    }
+
+    function processUserChatMessage(rawText) {
+      const msg = rawText.trim();
+      if (!msg) return;
+
+      appendChatBubble(msg, "user");
+      chatInput.value = "";
+      typingIndicator.classList.remove("d-none");
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      setTimeout(() => {
+        typingIndicator.classList.add("d-none");
+        const reply = generateBotResponse(msg);
+        appendChatBubble(reply, "bot");
+      }, 2000);
+    }
+
+    document.getElementById("btn-send-chat").addEventListener("click", () => {
+      processUserChatMessage(chatInput.value);
+    });
+
+    chatInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        processUserChatMessage(chatInput.value);
+      }
+    });
+
+    document.querySelectorAll(".chat-suggestion-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        processUserChatMessage(chip.dataset.query);
+      });
+    });
+
+    // Boot Application
+    initApp();
+  </script>
+</body>
+</html>
